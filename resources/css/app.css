@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Optional: smooth transitions for a modern UI feel */
+html {
+  scroll-behavior: smooth;
+}
+
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+/* small custom utilities */
+:root{
+  --glass: rgba(255,255,255,0.72);
+  --muted: #6b7280;
+}
+.card-blur{ background: var(--glass); backdrop-filter: blur(8px); }
+.logo-gradient{ background: linear-gradient(135deg,#6366f1,#ec4899); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.input-focus{ box-shadow: 0 6px 18px rgba(99,102,241,0.12); border-color:#6366f1; }
+@keyframes float { 0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)} }
+.animate-float{ animation: float 4s ease-in-out infinite; }
+
+@keyframes fadeInUp { from {opacity:0; transform: translateY(8px)} to {opacity:1; transform:none} }
+.animate-fade-in{ animation: fadeInUp .6s ease-out both; }
